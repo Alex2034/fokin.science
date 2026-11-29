@@ -62,17 +62,21 @@ const START = {
   wide: { height: 0.92, maxWidth: 1.2, x: 0.77, y: 0.94 },
   narrow: { height: 0.7, maxWidth: 1.25, x: 0.5, y: 0.9 },
 };
-const LIMITS = { scale: [0.3, 2.2], x: [0, 1], y: [0.3, 1.4] };
+const LIMITS = { scale: [0.3, 2.2], x: [0.1, 0.9] };
+// limits for the foot of the trunk that keep a good part of the tree on the screen: it stands
+// above its foot, so how far it may go up or down depends on its height (a share of the canvas)
+const limitsY = (height) => [clamp(height / 2, 0.3, 0.5), Math.min(1 + 0.3 * height, 1.4)];
 
 const kindOf = (width) => (width >= 768 ? 'wide' : 'narrow');
 const unmoved = () => ({ scale: 1, dx: 0, dy: 0 });
 
 function limited(kind, v) {
-  const { x, y } = START[kind];
+  const { height, x, y } = START[kind];
+  const scale = clamp(v.scale, ...LIMITS.scale);
   return {
-    scale: clamp(v.scale, ...LIMITS.scale),
+    scale,
     dx: clamp(x + v.dx, ...LIMITS.x) - x,
-    dy: clamp(y + v.dy, ...LIMITS.y) - y,
+    dy: clamp(y + v.dy, ...limitsY(height * scale)) - y,
   };
 }
 
@@ -134,6 +138,44 @@ function treeControls(tree) {
     raf = requestAnimationFrame(loop);
   };
 
+  // What is held now: pointer id -> { el, type, stop }. Browsers sometimes lose the end of a
+  // press (a context menu, a system gesture, another window), and then the tree would move on
+  // by itself. So a press also ends when its pointer moves without a button, when a new press
+  // of the same kind begins, and in halt().
+  const held = new Map();
+  const hold = (e, el, stop) => {
+    el.setPointerCapture(e.pointerId);
+    held.set(e.pointerId, { el, type: e.pointerType, stop });
+  };
+  const letGo = (id) => {
+    const press = held.get(id);
+    held.delete(id);
+    press?.stop();
+  };
+  const endsOn = (el) => {
+    for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) {
+      el.addEventListener(type, (e) => {
+        if (held.get(e.pointerId)?.el === el) letGo(e.pointerId);
+      });
+    }
+  };
+  /** stop at once and remember the place (frames don't run in a hidden tab) */
+  const halt = () => {
+    for (const id of [...held.keys()]) letGo(id);
+    push.x = push.y = push.zoom = 0;
+    if (!raf) return;
+    cancelAnimationFrame(raf);
+    raf = 0;
+    save();
+  };
+  window.addEventListener('pointermove', (e) => {
+    if (e.pointerType !== 'touch' && !(e.buttons & 1)) letGo(e.pointerId); // a finger always touches
+  }, true);
+  window.addEventListener('pointerdown', (e) => {
+    if (!e.isPrimary) return; // one more finger
+    for (const [id, press] of [...held]) if (press.type === e.pointerType) letGo(id);
+  }, true);
+
   // joystick: it moves the view, like a camera, so the tree goes the opposite way; faster
   // when the knob is pushed further
   const pad = el('div', { className: 'joystick', tabIndex: 0 }, {
@@ -161,13 +203,13 @@ function treeControls(tree) {
   };
   pad.addEventListener('pointerdown', (e) => {
     if (e.button !== 0) return;
-    pad.setPointerCapture(e.pointerId);
+    hold(e, pad, release);
     steer(e);
   });
   pad.addEventListener('pointermove', (e) => {
-    if (pad.hasPointerCapture(e.pointerId)) steer(e);
+    if (held.get(e.pointerId)?.el === pad) steer(e);
   });
-  for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) pad.addEventListener(type, release);
+  endsOn(pad);
   const ARROWS = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
   pad.addEventListener('keydown', (e) => {
     const step = ARROWS[e.key];
@@ -183,12 +225,12 @@ function treeControls(tree) {
     const stop = () => { push.zoom = 0; };
     b.addEventListener('pointerdown', (e) => {
       if (e.button !== 0) return;
-      b.setPointerCapture(e.pointerId);
+      hold(e, b, stop);
       change(Math.exp(sign * 0.05), 0, 0);
       push.zoom = sign;
       run();
     });
-    for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) b.addEventListener(type, stop);
+    endsOn(b);
     b.addEventListener('click', (e) => {
       if (e.detail !== 0) return; // pressed with the pointer: done above
       change(Math.exp(sign * 0.1), 0, 0);
@@ -198,15 +240,24 @@ function treeControls(tree) {
   };
 
   reset.addEventListener('click', () => {
+    halt();
     views[kindOf(container.clientWidth)] = unmoved();
     tree.resetView();
     save();
     pad.focus({ preventScroll: true }); // the button disappears
   });
-  // a window that was left in the middle of a push must not keep moving the tree
-  window.addEventListener('blur', () => {
-    release();
-    push.zoom = 0;
+  // a page that was left in the middle of a push must not keep moving the tree
+  window.addEventListener('blur', halt);
+  window.addEventListener('pagehide', halt);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) halt();
+  });
+  // a menu opened with the mouse swallows the end of the press; a long touch may ask for a
+  // menu too, but there it is only someone holding the joystick or a button
+  window.addEventListener('contextmenu', (e) => {
+    const touch = [...held.values()].some((press) => press.type !== 'mouse');
+    if (touch && box.contains(e.target)) e.preventDefault();
+    else halt();
   });
   window.addEventListener('resize', shown);
 
