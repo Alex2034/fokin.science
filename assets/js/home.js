@@ -60,7 +60,7 @@ const container = document.getElementById('tree');
 // edge, the rest of it is below and out of sight.
 const START = {
   wide: { height: 0.92, maxWidth: 1.2, x: 0.77, y: 0.94 },
-  narrow: { height: 0.8, maxWidth: 1.55, x: 0.5, y: 0.91 },
+  narrow: { height: 0.85, maxWidth: 1.78, x: 0.5, y: 0.91 },
 };
 const LIMITS = { scale: [0.3, 2.2], x: [0.1, 0.9] };
 // limits for the foot of the trunk that keep a good part of the tree on the screen: it stands
