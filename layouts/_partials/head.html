@@ -1,0 +1,45 @@
+{{- /* Render content first so the passthrough hook can flag pages that contain math. */ -}}
+{{- $_ := .Content -}}
+{{- $hasMath := .Store.Get "hasMath" -}}
+{{- if .IsHome -}}
+  {{- /* the home page shows the notes in full */ -}}
+  {{- range where site.RegularPages "Section" "notes" -}}
+    {{- $_ := .Content -}}
+    {{- if .Store.Get "hasMath" }}{{ $hasMath = true }}{{ end -}}
+  {{- end -}}
+{{- end -}}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self'; base-uri 'self'; form-action 'self'">
+{{- $title := site.Title }}
+{{- if not .IsHome }}{{ $title = printf "%s | %s" .Title site.Title }}{{ end }}
+{{- $description := .Description | default site.Params.description }}
+<title>{{ $title }}</title>
+<meta name="description" content="{{ $description }}">
+<link rel="canonical" href="{{ .Permalink }}">
+<link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
+
+{{- $font := resources.Get "fonts/Lato-Bold.ttf" }}
+{{- $og := resources.Get "og/base.png" }}
+{{- $og = $og.Filter
+  (images.Text "ALEKSEI FOKIN" (dict "font" $font "size" 84 "color" hugo.Data.palette.site.strong "x" 96 "y" 236))
+  (images.Text "fokin.science" (dict "font" $font "size" 40 "color" hugo.Data.palette.site.accent "x" 100 "y" 350)) }}
+<meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
+<meta property="og:site_name" content="{{ site.Title }}">
+<meta property="og:title" content="{{ $title }}">
+<meta property="og:description" content="{{ $description }}">
+<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:image" content="{{ $og.Permalink }}">
+<meta property="og:image:width" content="{{ $og.Width }}">
+<meta property="og:image:height" content="{{ $og.Height }}">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preload" href="{{ "fonts/Lato-Regular.latin.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+{{- $css := slice (resources.Get "css/fonts.css") (partial "palette.html" .) (resources.Get "css/main.css") | resources.Concat "css/main.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+{{- if $hasMath }}
+<link rel="stylesheet" href="{{ "katex/katex.min.css" | relURL }}">
+{{- end }}
+{{- with .OutputFormats.Get "rss" }}
+<link rel="alternate" type="application/rss+xml" href="{{ .RelPermalink }}" title="{{ $.Title }}">
+{{- end }}

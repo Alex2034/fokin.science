@@ -1,0 +1,11 @@
+<footer class="site-footer">
+  {{- with site.Params.footerNote }}
+  <p class="footer-note">{{ . | markdownify }}</p>
+  {{- end }}
+  <p class="footer-links">
+    <a href="{{ "legal/" | relURL }}">Legal notice</a>
+    <a href="{{ "privacy/" | relURL }}">Privacy</a>
+    <span>Text <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a></span>
+    <span>Code MIT</span>
+  </p>
+</footer>

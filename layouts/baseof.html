@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="{{ site.Language.Locale }}">
+<head>
+  {{ partial "head.html" . }}
+</head>
+<body{{ if .IsHome }} class="home"{{ end }}>
+  <a class="skip" href="#main">Skip to content</a>
+  {{- /* the home page places header and footer inside its text column */}}
+  {{- if not .IsHome }}{{ partial "header.html" . }}{{ end }}
+  <main id="main">
+    {{ block "main" . }}{{ end }}
+  </main>
+  {{- if not .IsHome }}{{ partial "footer.html" . }}{{ end }}
+  {{- if hugo.IsServer }}
+  {{- /* written by `tools/text preview`: texts that are missing, and why */}}
+  {{- with hugo.Data.preview }}{{ with .problems }}
+  <link rel="stylesheet" href="{{ (resources.Get "css/preview.css").RelPermalink }}">
+  <div id="preview-problems">
+    <strong>{{ hugo.Data.preview.title }}</strong>
+    <ul>{{ range . }}<li>{{ . }}</li>{{ end }}</ul>
+  </div>
+  {{- end }}{{ end }}
+  {{- end }}
+</body>
+</html>

@@ -1,0 +1,56 @@
+{{ define "main" }}
+{{- $cv := hugo.Data.cv }}
+<article class="cv">
+  <header class="cv-head">
+    <h1 class="name">{{ site.Title }}</h1>
+    <p class="cv-contact">
+      {{- range $c := $cv.contact }}
+      <span>{{ if $c.url }}<a href="{{ $c.url }}">{{ $c.label }}</a>{{ else }}{{ $c.label }}{{ end }}</span>
+      {{- end }}
+    </p>
+    <p class="pdf-link"><a href="{{ "cv.pdf" | relURL }}" download>Download PDF</a></p>
+  </header>
+
+  {{- range $cv.sections }}
+  <section class="cv-section">
+    <h2>{{ .title }}</h2>
+
+    {{- with .text }}
+    <p>{{ . | markdownify }}</p>
+    {{- end }}
+
+    {{- range .entries }}
+    <div class="entry">
+      <div class="entry-head">
+        <h3><span class="entry-title">{{ .title }}</span>{{ with .org }} <span class="entry-org">— {{ . }}</span>{{ end }}</h3>
+        {{- with .when }}<span class="entry-when">{{ . }}</span>{{ end }}
+      </div>
+      {{- if or .note .aside }}
+      <p class="entry-note">
+        {{- with .note }}<span>{{ . | markdownify }}</span>{{ end }}
+        {{- with .aside }}<span class="entry-aside">{{ . }}</span>{{ end }}
+      </p>
+      {{- end }}
+      {{- with .items }}
+      <ul>
+        {{- range . }}<li>{{ . | markdownify }}</li>{{ end }}
+      </ul>
+      {{- end }}
+    </div>
+    {{- end }}
+
+    {{- with .pubs }}
+    <ol class="pubs">
+      {{- range $i, $p := . }}<li id="pub-{{ add $i 1 }}"><span class="pub-label">[{{ add $i 1 }}]</span> {{ $p | markdownify }}</li>{{ end }}
+    </ol>
+    {{- end }}
+
+    {{- with .items }}
+    <ul>
+      {{- range . }}<li>{{ . | markdownify }}</li>{{ end }}
+    </ul>
+    {{- end }}
+  </section>
+  {{- end }}
+</article>
+{{ end }}

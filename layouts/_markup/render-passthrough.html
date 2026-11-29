@@ -1,0 +1,10 @@
+{{- /* Renders \( \), \[ \] and $$ $$ to KaTeX HTML at build time; no JS on the page. */ -}}
+{{- $opts := dict "output" "htmlAndMathml" "displayMode" (eq .Type "block") }}
+{{- with try (transform.ToMath .Inner $opts) }}
+  {{- with .Err }}
+    {{- errorf "Unable to render math with transform.ToMath: %s (%s)" . $.Position }}
+  {{- else }}
+    {{- .Value }}
+    {{- $.Page.Store.Set "hasMath" true }}
+  {{- end }}
+{{- end -}}

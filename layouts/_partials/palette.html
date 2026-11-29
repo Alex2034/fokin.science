@@ -1,0 +1,11 @@
+{{- /* data/palette.yaml as a stylesheet resource. Published under a fixed name as well:
+       static demos link /palette.css. */ -}}
+{{- $css := ":root {\n" -}}
+{{- range $k, $v := hugo.Data.palette.site -}}
+  {{- if not (findRE `^#[0-9a-fA-F]{6}$` $v) }}{{ errorf "data/palette.yaml: %s must look like #rrggbb, got %q" $k $v }}{{ end -}}
+  {{- $css = printf "%s  --%s: %s;\n" $css $k $v -}}
+{{- end -}}
+{{- $css = printf "%s}\n" $css -}}
+{{- $res := resources.FromString "palette.css" $css -}}
+{{- $res.Publish -}}
+{{- return $res -}}

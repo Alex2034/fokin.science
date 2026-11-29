@@ -1,0 +1,9 @@
+/* texts that are missing from the preview, and why (tools/text) */
+#preview-problems {
+  position: fixed; left: 50%; top: 0.5rem; z-index: 11; transform: translateX(-50%);
+  width: min(46rem, 94vw); max-height: 40vh; overflow-y: auto; padding: 0.5rem 0.9rem;
+  background: #fff3cd; color: #4a3500; border: 1px solid #d9b84a; border-radius: 6px;
+  font: 13px/1.5 system-ui, sans-serif;
+}
+#preview-problems ul { margin: 0.25rem 0 0; }
+@media print { #preview-problems { display: none; } }

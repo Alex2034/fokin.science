@@ -1,0 +1,57 @@
+{{ define "main" }}
+{{- /* One screen: text on the left (scrolls by itself), a large maple on the right that may
+       reach over the text and beyond the edges, quotes at the top right. On phones: quotes,
+       tree, then the text. The tree lets clicks through; it is turned by dragging .tree-drag.
+       Without JS/WebGL there is no tree and this is an ordinary page: quotes, then text. */ -}}
+<h1 class="visually-hidden">{{ site.Title }}</h1>
+
+<div class="home-tree">
+  {{- /* hidden until assets/js/home.js mounts the tree; the version in the library's URL
+         keeps browsers from using a cached copy of an older tree */}}
+  {{- $lib := printf "%s?v=%s" ("maple/maple-tree.js" | relURL) (readFile "static/maple/VERSION" | strings.TrimSpace | urlize) }}
+  <div id="tree" class="tree" data-lib="{{ $lib }}" data-palette="{{ hugo.Data.palette.tree | jsonify }}" hidden></div>
+  <div class="tree-drag"></div>
+  {{- $quotes := slice }}
+  {{- range hugo.Data.quotes }}{{ if .text }}{{ $quotes = $quotes | append . }}{{ end }}{{ end }}
+  {{- if and (not $quotes) hugo.IsServer }}
+    {{- $quotes = slice (dict "text" "TODO: first quote (Home/Quotes.md)" "author" "Viktor Tsoi") (dict "text" "TODO: second quote" "author" "Dmitry Mozzhukhin") }}
+  {{- end }}
+  {{- with $quotes }}
+  <div class="quotes">
+    {{- range . }}
+    <figure class="quote">
+      <blockquote>{{ .text | markdownify }}</blockquote>
+      {{- with .author }}<figcaption>{{ . }}</figcaption>{{ end }}
+    </figure>
+    {{- end }}
+  </div>
+  {{- end }}
+</div>
+
+<div class="home-text">
+  {{ partial "header.html" . }}
+
+  {{- /* the pinned text without its title, then every note in full, newest first */}}
+  {{- $notes := where site.RegularPages "Section" "notes" }}
+  {{- with index (where $notes "Params.pinned" true) 0 }}
+  <article class="pinned prose">
+    {{ .Content }}
+  </article>
+  {{- end }}
+
+  {{- range (where $notes "Params.pinned" "!=" true).ByDate.Reverse }}
+  <article class="note prose">
+    <h2>{{ .Title }}</h2>
+    {{- if not .Date.IsZero }}
+    <p class="meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 January 2006" }}</time></p>
+    {{- end }}
+    {{ .Content }}
+  </article>
+  {{- end }}
+
+  {{ partial "footer.html" . }}
+</div>
+
+{{- $js := resources.Get "js/home.js" | fingerprint }}
+<script type="module" src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}"></script>
+{{ end }}

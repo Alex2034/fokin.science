@@ -1,0 +1,19 @@
+{{ define "main" }}
+<article class="prose">
+  {{- $contacts := eq .Path "/contacts" }}
+  <header class="page-head">
+    <h1>{{ if $contacts }}{{ site.Title }}{{ else }}{{ .Title }}{{ end }}</h1>
+    {{- if not .Date.IsZero }}
+    <p class="meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 January 2006" }}</time></p>
+    {{- end }}
+  </header>
+  {{ .Content }}
+  {{- if $contacts }}
+  <ul class="contacts">
+    {{- range site.Params.links }}
+    <li>{{ .name }} <a href="{{ .url }}">{{ .label | default .name }}</a></li>
+    {{- end }}
+  </ul>
+  {{- end }}
+</article>
+{{ end }}

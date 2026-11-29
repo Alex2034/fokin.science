@@ -1,0 +1,18 @@
+# All colors of the site, in one place. Saving this file updates `hugo server` at once.
+
+site:                     # each one is a CSS variable; the Kuramoto demo takes its background from bg
+  bg: "#ffeedd"           # background of every page
+  text: "#43352c"         # body text
+  strong: "#2b211b"       # bold text, the name, the current menu item
+  muted: "#73594a"        # menu, dates, captions, footer
+  accent: "#8e1f24"       # links, keyboard focus
+  heading: "#5a1518"      # headings
+  rule: "#b0805a"         # visible lines (CV sections)
+  rule-light: "#e8c9aa"   # faint lines
+
+tree:
+  # leaf gradient: from inside and below to outside and above (any number of colors, at least 2)
+  leaves: ["#F2C866", "#EDB24A", "#E89A35", "#E07A2E", "#D2522B", "#B8322A", "#8E1F24", "#6A1420"]
+  dried: "#8A5A35"        # curled, dried leaves
+  soil: "#75604E"         # earth and moss of the clod under the tree
+  moss: "#85824A"

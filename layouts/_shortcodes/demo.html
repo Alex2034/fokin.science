@@ -1,0 +1,23 @@
+{{- /*
+Embeds a static demo from static/demos/<name>/demo.html.
+Usage: {{< demo name="hello" title="What it shows" height="480" >}}
+The entry point is demo.html, not index.html: static/demos/<name>/index.html would
+silently replace the page /demos/<name>/ generated from content/demos/<name>.md.
+*/ -}}
+{{- $name := .Get "name" }}
+{{- if not $name }}{{ errorf "demo shortcode: missing name (%s)" .Position }}{{ end }}
+{{- $dir := printf "static/demos/%s" $name }}
+{{- if fileExists (printf "%s/index.html" $dir) }}
+  {{- errorf "demo shortcode: rename %s/index.html to demo.html; index.html collides with the page URL (%s)" $dir .Position }}
+{{- end }}
+{{- if not (fileExists (printf "%s/demo.html" $dir)) }}
+  {{- errorf "demo shortcode: %s/demo.html not found (%s)" $dir .Position }}
+{{- end }}
+{{- $title := .Get "title" | default $name }}
+{{- $height := .Get "height" | default "480" }}
+<figure class="demo">
+  <iframe src="{{ printf "demos/%s/demo.html" $name | relURL }}" title="{{ $title }}" loading="lazy" height="{{ $height }}"></iframe>
+  {{- with .Get "caption" }}
+  <figcaption>{{ . | markdownify }}</figcaption>
+  {{- end }}
+</figure>

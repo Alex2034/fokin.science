@@ -1,0 +1,63 @@
+baseURL = "https://fokin.science/"
+locale = "en"
+title = "Aleksei Fokin"
+enableRobotsTXT = true
+disableKinds = ["taxonomy", "term"]
+
+[outputs]
+  home = ["html"]
+  section = ["html", "rss"]
+
+[params]
+  # Used for <meta name="description"> and Open Graph.
+  description = "Aleksei's personal page"
+  # SLOT: microcopy line in the footer (Markdown allowed). Empty = not rendered.
+  footerNote = ""
+  email = "aleksei.fokin@univie.ac.at"
+
+  # Contact links, shown on the contacts page.
+  [[params.links]]
+    name = "E-mail"
+    label = "aleksei.fokin@univie.ac.at"
+    url = "mailto:aleksei.fokin@univie.ac.at"
+  [[params.links]]
+    name = "Telegram"
+    label = "@aleksei_fokin"
+    url = "https://t.me/aleksei_fokin"
+
+[menus]
+  [[menus.main]]
+    name = "notes"
+    pageRef = "/notes"
+    weight = 10
+  [[menus.main]]
+    name = "projects"
+    pageRef = "/projects"
+    weight = 20
+  [[menus.main]]
+    name = "cv"
+    pageRef = "/cv"
+    weight = 30
+  [[menus.main]]
+    name = "contacts"
+    pageRef = "/contacts"
+    weight = 40
+
+# notes are shown in full one under another on the home page: their footnotes must not mix
+[markup.goldmark.extensions.footnote]
+  enableAutoIDPrefix = true
+
+[markup.goldmark.extensions.passthrough]
+  enable = true
+  [markup.goldmark.extensions.passthrough.delimiters]
+    block = [['\[', '\]'], ['$$', '$$']]
+    inline = [['\(', '\)']]
+
+[markup.goldmark.renderer]
+  unsafe = false
+  # a new line in a text is a new line on the page, as in Obsidian
+  hardWraps = true
+
+[module.hugoVersion]
+  extended = true
+  min = "0.168.0"

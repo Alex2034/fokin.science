@@ -1,0 +1,6 @@
+public/
+resources/
+/notes/
+.hugo_build.lock
+.DS_Store
+/.preview/
