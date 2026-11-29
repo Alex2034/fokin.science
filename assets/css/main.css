@@ -200,6 +200,8 @@ blockquote { margin: 1rem 0; padding-left: 1rem; border-left: 2px solid var(--ru
 body.tree-live { max-width: none; padding: 0; }
 .tree-live main { min-height: 0; }
 .tree-live .home-tree { position: relative; }
+/* its position (below) is !important: if the tree starts before these styles are applied, the
+   library sets position: relative on the element itself, which would otherwise win for good */
 .tree-live .tree { z-index: 2; pointer-events: none; }
 .tree-live .tree-drag { cursor: grab; }
 .tree-live .tree-drag:active { cursor: grabbing; }
@@ -229,7 +231,7 @@ body.tree-live { max-width: none; padding: 0; }
   /* footnotes stay inside the column: some browsers cut off what sticks out of it */
   .tree-live .home-text .note-text { --left: max(var(--gutter), 3vw); --right: calc(var(--column) - 1.5rem); }
   .tree-live .home-tree { grid-column: 2; grid-row: 1; }
-  .tree-live .tree { position: fixed; inset: 0; }
+  .tree-live .tree { position: fixed !important; inset: 0; }
   .tree-live .tree-drag { position: absolute; inset: 0; }
   .tree-live .quotes { position: absolute; top: 1.5rem; right: max(var(--gutter), 3vw); }
 }
@@ -244,7 +246,7 @@ body.tree-live { max-width: none; padding: 0; }
   .tree-controls { right: 12px; bottom: 4px; }
   .joystick { width: 64px; height: 64px; }
   .tree-live .tree {
-    position: absolute;
+    position: absolute !important;
     left: 0;
     right: 0;
     top: 0;
