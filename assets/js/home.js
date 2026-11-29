@@ -55,12 +55,12 @@ function textControls() {
 const container = document.getElementById('tree');
 
 // Where the tree stands at first, as shares of its canvas (see `frame` in tree-d): on a wide
-// screen the canvas covers the whole window; on a phone it is a block that fades out at its
-// bottom. x and y are the foot of the trunk: the top of the island is just above the bottom
+// screen the canvas covers the whole window; on a phone it is a block from the top of the page
+// (behind the quotes) that fades out at its top and bottom. x and y are the foot of the trunk: the top of the island is just above the bottom
 // edge, the rest of it is below and out of sight.
 const START = {
   wide: { height: 0.92, maxWidth: 1.2, x: 0.77, y: 0.94 },
-  narrow: { height: 0.7, maxWidth: 1.25, x: 0.5, y: 0.9 },
+  narrow: { height: 0.8, maxWidth: 1.55, x: 0.5, y: 0.91 },
 };
 const LIMITS = { scale: [0.3, 2.2], x: [0.1, 0.9] };
 // limits for the foot of the trunk that keep a good part of the tree on the screen: it stands
