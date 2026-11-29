@@ -31,11 +31,11 @@
 <div class="home-text">
   {{ partial "header.html" . }}
 
-  {{- /* the pinned text without its title, then every note in full, newest first */}}
+  {{- /* the pinned texts without their titles, by `weight`, as one text, then every note in full, newest first */}}
   {{- $notes := where site.RegularPages "Section" "notes" }}
-  {{- with index (where $notes "Params.pinned" true) 0 }}
+  {{- range (where $notes "Params.pinned" true).ByWeight }}
   <article class="pinned prose">
-    {{ .Content }}
+    {{ partial "content.html" . }}
   </article>
   {{- end }}
 
@@ -45,7 +45,7 @@
     {{- if not .Date.IsZero }}
     <p class="meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 January 2006" }}</time></p>
     {{- end }}
-    {{ .Content }}
+    {{ partial "content.html" . }}
   </article>
   {{- end }}
 

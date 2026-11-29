@@ -6,6 +6,7 @@
   --font-head: "Roboto Slab", Georgia, serif;
   --measure: 45rem;
   --gutter: 1rem;
+  --column: clamp(20rem, 36vw, 36rem); /* the text column of the home page, with the tree */
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -114,7 +115,11 @@ blockquote { margin: 1rem 0; padding-left: 1rem; border-left: 2px solid var(--ru
 .quote figcaption { margin-top: 0.3rem; color: var(--muted); font-size: 0.85rem; }
 .quote figcaption::before { content: "— "; }
 
-.pinned { margin-bottom: 2.5rem; }
+/* the pinned texts read as one: only the space between paragraphs is between them */
+.pinned + .note { margin-top: 2.5rem; }
+/* a heading (##) in a pinned text looks like the title of a note; at the start, no space above */
+.pinned > h2 { margin-bottom: 0.75rem; font-size: 1.25rem; }
+.pinned > h2:first-child, .pinned > style:first-child + h2 { margin-top: 0; }
 .note { margin-bottom: 3rem; }
 .note > h2 { margin: 0; font-size: 1.25rem; }
 .note > .meta { margin-bottom: 0.75rem; }
@@ -209,7 +214,7 @@ body.tree-live { max-width: none; padding: 0; }
   body.tree-live { height: 100vh; height: 100dvh; overflow: hidden; }
   .tree-live main {
     display: grid;
-    grid-template-columns: clamp(20rem, 36vw, 36rem) 1fr;
+    grid-template-columns: var(--column) 1fr;
     height: 100%;
   }
   .tree-live .home-text {
@@ -221,6 +226,8 @@ body.tree-live { max-width: none; padding: 0; }
     padding: 0 1.5rem 0 max(var(--gutter), 3vw);
   }
   .tree-live .home-text > * { max-width: 34rem; }
+  /* footnotes stay inside the column: some browsers cut off what sticks out of it */
+  .tree-live .home-text .note-text { --left: max(var(--gutter), 3vw); --right: calc(var(--column) - 1.5rem); }
   .tree-live .home-tree { grid-column: 2; grid-row: 1; }
   .tree-live .tree { position: fixed; inset: 0; }
   .tree-live .tree-drag { position: absolute; inset: 0; }
@@ -255,6 +262,104 @@ body.tree-live { max-width: none; padding: 0; }
 .post-list li { margin: 0 0 1rem; }
 .post-list time { display: block; color: var(--muted); font-size: 0.85rem; }
 .post-list p { margin: 0.15rem 0 0; color: var(--muted); }
+
+/* Hints (layouts/_markup/render-link.html): a small plate under a link to a page of this site.
+   It stays inside .prose: centered under the link where the browser can do that, otherwise at
+   the left edge. */
+.prose { position: relative; }
+[data-hint] { anchor-name: --hint; anchor-scope: --hint; }
+[data-hint]::after {
+  content: attr(data-hint) " →";
+  display: none;
+  position: absolute;
+  z-index: 1;
+  width: max-content;
+  max-width: 100%;
+  padding: 0.35rem 0.7rem;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--accent);
+  font: 400 0.85rem/1.4 var(--font-body);
+  text-shadow: none;
+}
+@supports (justify-self: anchor-center) {
+  [data-hint]::after { position-anchor: --hint; top: anchor(bottom); left: 0; right: 0; justify-self: anchor-center; }
+}
+[data-hint]:focus-visible::after { display: block; }
+@media (hover: hover) { [data-hint]:hover::after { display: block; } }
+
+@position-try --note-at-edge { left: var(--left); justify-self: end; }
+
+/* Footnotes (layouts/_partials/content.html): a number and a plate over the text. */
+.note-word { white-space: nowrap; }
+.note-ref {
+  position: relative;
+  margin: 0;
+  padding: 0 0.2em;
+  border: 0;
+  border-radius: 3px;
+  background: none;
+  color: var(--accent);
+  text-shadow: none;
+  font: 700 0.75em/1.2 var(--font-body);
+  vertical-align: super;
+  cursor: pointer;
+}
+/* a larger area to tap; it also fills the gap between the number and its plate */
+.note-ref::after { content: ""; position: absolute; inset: 50% auto auto 50%; width: 2.25rem; height: 2.25rem; transform: translate(-50%, -50%); }
+@media (hover: hover) { .note-ref:hover { background: var(--accent); color: var(--bg); } }
+@media print { .note-ref { color: inherit; } }
+
+/* In print, and in browsers without popovers, a footnote is ordinary text below its paragraph. */
+.note-text { margin: 0 0 1rem; padding-left: 1.25rem; font-size: 0.9375em; }
+.note-text > :last-child { margin-bottom: 0; }
+@media print { .note-text { display: block; position: static; width: auto; border: 0; background: none; color: inherit; overflow: visible; } }
+@supports selector(:popover-open) {
+  @media screen {
+    /* fixed: the same place whether it is hovered or open (then it is in the top layer).
+       It stays between --left and --right. Without anchors it is at the bottom of the screen. */
+    .note-text {
+      --left: 1rem;
+      --right: calc(100vw - 1rem);
+      --width: min(18rem, var(--right) - var(--left));
+      position: fixed;
+      inset: auto auto 1rem var(--left);
+      z-index: 5;
+      width: fit-content;
+      max-width: var(--width);
+      height: fit-content;
+      max-height: 60vh;
+      margin: 0;
+      padding: 0.6rem 0.8rem;
+      overflow-y: auto;
+      border: 1px solid var(--rule);
+      border-radius: 6px;
+      background: var(--bg);
+      color: var(--text);
+      font: 400 0.875rem/1.5 var(--font-body);
+      text-align: left;
+      text-shadow: none;
+      white-space: normal;
+    }
+    .note-text p, .note-text blockquote, .note-text ul, .note-text ol { margin-top: 0; margin-bottom: 0.5rem; }
+    .note-text > :last-child { margin-bottom: 0; }
+  }
+  @supports (justify-self: anchor-center) {
+    @media screen {
+      /* from its number to the right, moved left where there is no room; above the number
+         if there is no room below */
+      .note-text {
+        inset: calc(anchor(bottom) + 0.5rem) calc(100vw - var(--right)) auto anchor(left);
+        width: max-content;
+        justify-self: start;
+        position-try-fallbacks: flip-block, --note-at-edge, --note-at-edge flip-block;
+      }
+    }
+  }
+  /* the pointer may move from the number to the plate */
+  @media (hover: hover) and (pointer: fine) { .note-text:hover { display: block; } }
+}
 
 /* Math (KaTeX HTML is rendered at build time) */
 .katex-display { overflow-x: auto; overflow-y: hidden; padding: 0.25rem 0; }

@@ -1,0 +1,9 @@
+{{- /* Links. A link to a page of this site gets a hint (its title, or the text in quotes after
+       the address), drawn by main.css. */ -}}
+{{- $hint := "" -}}
+{{- $url := urls.Parse .Destination -}}
+{{- if and (hasPrefix $url.Path "/") (not $url.Host) -}}
+  {{- with site.GetPage $url.Path }}{{ $hint = $.Title | default .Title }}{{ end -}}
+{{- end -}}
+<a href="{{ .Destination | safeURL }}"{{ if $hint }} data-hint="{{ $hint }}"{{ else }}{{ with .Title }} title="{{ . }}"{{ end }}{{ end }}>{{ .Text }}</a>
+{{- /* no new line after the link */ -}}

@@ -1,0 +1,51 @@
+{{- /* The text of a page, with its footnotes as plates, without JavaScript. Every footnote is
+       moved from the end of the text to below the paragraph (list item, heading, table cell)
+       with its number. The number is a button that opens it as a popover: the browser closes it
+       with a click or tap elsewhere, or Esc. Where there is a mouse, hovering is enough.
+       <style> ties each plate to its number, the rest is in main.css.
+       RSS uses .Content: ordinary footnotes at the end. */ -}}
+{{- $html := string .Content -}}
+{{- $parts := split $html `<div class="footnotes" role="doc-endnotes">` -}}
+{{- $ref := `<sup id="[^"]*"><a href="#[^"]*" class="footnote-ref" role="doc-noteref">\d+</a></sup>` -}}
+{{- if and (eq (len $parts) 2) (findRE $ref (index $parts 1) 1) -}}
+  {{- warnf "%s: a footnote inside a footnote: all footnotes of this text stay at its end" .Path -}}
+{{- else if eq (len $parts) 2 -}}
+  {{- $notes := dict -}}
+  {{- range findRESubmatch `(?s)<li id="([^"]*)">\n((?:.*?)class="footnote-backref".*?)</li>` (index $parts 1) -}}
+    {{- $text := index . 2 | replaceRE `(?:&#160;)?<a href="[^"]*" class="footnote-backref"[^>]*>.*?</a>` "" -}}
+    {{- $notes = merge $notes (dict (index . 1) $text) -}}
+  {{- end -}}
+  {{- $html = "" -}}
+  {{- $rules := "" -}}
+  {{- $waiting := "" -}}
+  {{- $n := 0 -}}
+  {{- /* piece by piece: the text up to a footnote number or to the end of a block */ -}}
+  {{- range findRESubmatch (printf `(?s)(.*?)(%s|</p>|</h[1-6]>|</li>|</t[dh]>|</d[td]>|<[uo]l[ >]|\z)` $ref) (index $parts 0) -}}
+    {{- $end := index . 2 -}}
+    {{- $piece := index . 1 -}}
+    {{- with findRESubmatch `href="#([^"]*)".*>(\d+)</a>` $end 1 -}}
+      {{- $n = add $n 1 -}}
+      {{- $number := index . 0 2 -}}
+      {{- $id := printf "note-%s-%d" (substr (md5 $.Path) 0 8) $n -}}
+      {{- $button := printf `<button type="button" class="note-ref" id="%s" popovertarget="%s-text" aria-label="Note %s">%s</button>` $id $id $number $number -}}
+      {{- /* the number stays on the line of the word before it */ -}}
+      {{- $word := index (findRE `[^\s<>]+$` $piece 1) 0 | default "" -}}
+      {{- $html = print $html (strings.TrimSuffix $word $piece) `<span class="note-word">` $word $button `</span>` -}}
+      {{- $waiting = printf "%s<div class=\"note-text\" id=\"%s-text\" popover role=\"note\">\n%s</div>\n" $waiting $id (index $notes (index . 0 1)) -}}
+      {{- $rules = printf "%s#%s{anchor-name:--%s}#%s-text{position-anchor:--%s}@media(hover:hover)and (pointer:fine){:root:has(#%s:hover) #%s-text{display:block}}:root:has(#%s-text:popover-open) #%s{background:var(--accent);color:var(--bg)}" $rules $id $id $id $id $id $id $id $id -}}
+    {{- else -}}
+      {{- $html = print $html $piece -}}
+      {{- if not $waiting -}}
+        {{- $html = print $html $end -}}
+      {{- else if findRE `^</(p|h\d)>` $end -}}
+        {{- $html = print $html $end "\n" $waiting -}}
+        {{- $waiting = "" -}}
+      {{- else -}}
+        {{- $html = print $html $waiting $end -}}
+        {{- $waiting = "" -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $html = printf "<style>%s</style>\n%s" $rules $html -}}
+{{- end -}}
+{{- $html | safeHTML -}}

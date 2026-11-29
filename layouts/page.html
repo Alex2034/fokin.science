@@ -7,7 +7,7 @@
     <p class="meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 January 2006" }}</time></p>
     {{- end }}
   </header>
-  {{ .Content }}
+  {{ partial "content.html" . }}
   {{- if $contacts }}
   <ul class="contacts">
     {{- range site.Params.links }}

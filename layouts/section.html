@@ -1,5 +1,5 @@
 {{ define "main" }}
-{{- /* notes: newest first, without the pinned post (it sits on the home page);
+{{- /* notes: newest first, without the pinned texts (they sit on the home page);
        projects: in the order of their `weight`, without dates */}}
 {{- $projects := eq .Section "projects" }}
 {{- $pages := where .Pages "Params.pinned" "!=" true }}
