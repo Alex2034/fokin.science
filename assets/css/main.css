@@ -225,8 +225,11 @@ body.tree-live { max-width: none; padding: 0; }
     height: 100vh;
     height: 100dvh;
     overflow-y: auto;
+    /* no scrollbar over the leaves: wheel, trackpad and keys still scroll */
+    scrollbar-width: none;
     padding: 0 1.5rem 0 max(var(--gutter), 3vw);
   }
+  .tree-live .home-text::-webkit-scrollbar { display: none; }
   .tree-live .home-text > * { max-width: 34rem; }
   /* footnotes stay inside the column: some browsers cut off what sticks out of it */
   .tree-live .home-text .note-text { --left: max(var(--gutter), 3vw); --right: calc(var(--column) - 1.5rem); }
