@@ -6,7 +6,7 @@ weight: 1
 pinned: true
 ---
 
-## hey, i’m alex[^1]
+## hey, i’m Alex[^1]
 
 **the first reason** this site exists is that i saw a tree in Graz. i wanted to model it and will eventually tell you how the one on this page works.[^2]
 
@@ -14,16 +14,10 @@ pinned: true
 
 now that anything verifiable can be automated, maybe what's left is the intuitions and feelings -- so it’s about time i share mine.
 
-anyway, some facts:
+i recently started a phd (the rest is in the [cv](/cv/)).
+currently i want to make some geometric sense of how LLMs’ internals are related to their behaviour, and it seems like there's a lot to uncover, hopefully with applications to AI safety.
 
-* i recently started a PhD at the University of Vienna
-* before that i worked at Sber and Huawei and studied at Skoltech and MIPT (all in reverse chronological order)
-* i haven’t even managed to publish a paper yet
-* currently i want to make some geometric sense of how LLMs’ internals are related to their behaviour
-
-and it seems like there's a lot to uncover, hopefully with applications to AI safety
-
-i'm currently doing some experiments with reward hacking, but i feel myself more productive when i discuss things with people
+i feel more productive when i discuss things with people, so i’m eager to collaborate and to [talk](/contacts/) about whatever you have in mind on that.
 
 [^1]: well, actually it’s Aleksei [ɐlʲɪˈksʲej],
 
