@@ -14,6 +14,8 @@ pinned: true
 
 now that anything verifiable can be automated, maybe what's left is the intuitions and feelings -- so it’s about time i share mine.
 
+### who am i
+
 i recently started a phd (the rest is in the [cv](/cv/)).
 currently i want to make some geometric sense of how LLMs’ internals are related to their behaviour, and it seems like there's a lot to uncover, hopefully with applications to AI safety.
 

@@ -59,7 +59,7 @@ const container = document.getElementById('tree');
 // (behind the quotes) that fades out at its top and bottom. x and y are the foot of the trunk: the top of the island is just above the bottom
 // edge, the rest of it is below and out of sight.
 const START = {
-  wide: { height: 0.92, maxWidth: 1.2, x: 0.77, y: 0.94 },
+  wide: { height: 0.78, maxWidth: 1.02, x: 0.77, y: 0.94 },
   narrow: { height: 0.85, maxWidth: 1.78, x: 0.5, y: 0.91 },
 };
 const LIMITS = { scale: [0.3, 2.2], x: [0.1, 0.9] };
