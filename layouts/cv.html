@@ -3,6 +3,7 @@
 <article class="cv">
   <header class="cv-head">
     <h1 class="name">{{ site.Title }}</h1>
+    {{- with $cv.tagline }}<p class="cv-tagline">{{ . }}</p>{{ end }}
     <p class="cv-contact">
       {{- range $c := $cv.contact }}
       <span>{{ if $c.url }}<a href="{{ $c.url }}">{{ $c.label }}</a>{{ else }}{{ $c.label }}{{ end }}</span>
@@ -49,6 +50,16 @@
     <ul>
       {{- range . }}<li>{{ . | markdownify }}</li>{{ end }}
     </ul>
+    {{- end }}
+
+    {{- with .rows }}
+    <dl class="cv-rows">
+      {{- range . }}<dt>{{ .label }}</dt><dd>{{ .text | markdownify }}</dd>{{ end }}
+    </dl>
+    {{- end }}
+
+    {{- with .after }}
+    <p>{{ . | markdownify }}</p>
     {{- end }}
   </section>
   {{- end }}

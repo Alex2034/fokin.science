@@ -1,6 +1,6 @@
 ---
 title: CV
-description: CV of Aleksei Fokin.
+description: Academic CV of Aleksei Fokin.
+layout: cv
 ---
-
-TBD
+<!-- Content lives in data/cv.yaml; the PDF is static/cv.pdf. -->

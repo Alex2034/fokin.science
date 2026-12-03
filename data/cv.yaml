@@ -1,0 +1,117 @@
+# Academic CV, rendered by layouts/cv.html. Source of truth: ~/latex/academic_CV/main.tex
+# (static/cv.pdf is a copy of its PDF). Text fields accept Markdown.
+
+tagline: PhD student, Vienna, Austria
+
+contact:
+  - label: aleksei.fokin@univie.ac.at
+    url: mailto:aleksei.fokin@univie.ac.at
+  - label: t.me/aleksei_fokin
+    url: https://t.me/aleksei_fokin
+  - label: github.com/Alex2034
+    url: https://github.com/Alex2034
+
+sections:
+  - title: Interests
+    text: >-
+      AI Safety & Structural understanding of complex systems.
+      Causal understanding of high-level behaviors in LLM internal computations;
+      geometry and dynamics of neural representations.
+
+  - title: Education
+    entries:
+      - title: PhD, Computer Science
+        org: University of Vienna, Austria
+        when: Sep 2026 – present
+        note: "Advisor: [Prof. Martin Pawelczyk](https://martinpawelczyk.github.io/)"
+      - title: MSc, Data Science
+        org: Skoltech, Moscow
+        when: Sep 2023 – June 2025
+        note: "Advisor: [Prof. Ivan Oseledets](https://scholar.google.com/citations?user=5kMqBQEAAAAJ&hl=en)"
+        aside: "GPA: 4.92 / 5.0"
+      - title: BSc, Applied Mathematics and Physics
+        org: MIPT, Moscow
+        when: Sep 2019 – June 2023
+        note: "Advisor: [Prof. Alexander Gorsky](https://scholar.google.com/citations?user=qNMv3IwAAAAJ&hl=en)"
+        aside: "GPA: 4.86 / 5.0"
+
+  - title: Research Experience
+    entries:
+      - title: Doctoral Researcher
+        org: Responsible ML Group, University of Vienna
+        when: Sep 2026 – present
+        items:
+          - Built a family of model organisms with controllable susceptibility to cheating in mathematics using GRPO.
+          - Studying how LLM behaviours (reasoning strategy, role, impending failure or reward hacking) are laid out in the residual stream.
+      - title: Research Engineer
+        org: Sber Risks R&D, Moscow
+        when: Sep 2025 – Aug 2026
+        items:
+          - Investigated cross-modal fusion of tabular sequential data and text.
+          - Developed the encoder for the tabular side; designed statistics for SFT of the text side.
+      - title: Applied Research Scientist
+        org: Huawei, Moscow
+        when: Nov 2024 – Sep 2025
+        items:
+          - Adapted a conditional diffusion model for generating synthetic complex-valued channel data, enabling channel estimation and sensing; built and maintained the training and ablation pipeline.
+          - Analyzed the model's internal representations, finding clusters that separate propagation regimes (e.g., LOS/NLOS).
+      - title: Research Intern
+        org: Russian Quantum Center, Moscow
+        when: Jun 2024 – Jul 2024
+        items:
+          - Optimized a quantum-inspired solver for QUBO problems using classical machine learning.
+      - title: Graduate Researcher
+        org: Skoltech, Moscow
+        when: Jan 2024 – June 2025
+        items:
+          - Developed hyperbolic attention for GPT-style models (modded-nanogpt-based), achieving lower validation loss than standard attention at matched scale.
+          - Built pretraining and ablation pipelines; led the geometric analysis of learned representations from conception to manuscript, uncovering a curvature-stratification pattern stable across seeds, model variants and ablations.
+      - title: Undergraduate Researcher
+        org: MIPT, Moscow
+        when: Sep 2022 – June 2023
+        items:
+          - Studied the reduction of Kuramoto dynamics of cliques to the hyperbolic disc (Watanabe–Strogatz) for specific network topologies.
+      - title: ISTernship Research Intern
+        org: ISTA, Vienna
+        when: Summer 2022
+        items:
+          - "Studied obstructions to integrability of geodesic flows on higher-genus surfaces. Supervisor: [Prof. Vadim Kaloshin](https://scholar.google.com/citations?user=lPUzfhYAAAAJ&hl=en)."
+
+  - title: Talks
+    items:
+      - "*GPT in a Nutshell and Geometric Priors Injection.* Conference on Algebraic Topology, Geometry, Combinatorics and Data Analysis, St. Petersburg, Aug 2025."
+      - "*Topological Obstacles to Integrability of Geodesic Flows on Higher-Genus Surfaces.* Integrable Systems and Their Applications, Sochi, Sep 2022."
+
+  - title: Teaching and Mentoring
+    items:
+      - "**MSc thesis co-supervision**, SPbSU (2025). Supervised a student's thesis “Mixed-Curvature Priors in Transformers and Language Models”, which extended hyperbolic attention to products of spherical and hyperbolic spaces (with Prof. I. Oseledets)."
+      - "**LLM Course Coordinator**, Sber Risks R&D (2026). Coordinated a 14-session course on large language models for ~30 colleagues."
+      - "**Olympiad Physics Instructor**, MIPT Summer School (2022)."
+      - "**Private Tutor**, general physics, calculus, quantum mechanics (2022–2023)."
+
+  - title: Honours and Awards
+    items:
+      - Excellence Scholarship, Skoltech (2023–2025)
+      - Enhanced State Academic Scholarship, MIPT (2022)
+      - Abramov–Frolov Scholarship for outstanding academic performance, MIPT (2021)
+      - "Landau Theoretical Minimum: Mathematics I exam passed (2020)"
+      - Winner and prize winner of national olympiads in physics and mathematics (secondary school)
+
+  - title: Skills
+    rows:
+      - label: Methods
+        text: Transformer pre-/post-training, representation analysis, geometric deep learning, diffusion models, VAEs
+      - label: Stack
+        text: Python, PyTorch (custom architectures, DDP, mixed precision), Hugging Face, NumPy/SciPy, scikit-learn
+      - label: Infra
+        text: Linux, Slurm, Git, Docker, Hydra, MLflow; agentic coding (Claude Code, Codex)
+      - label: Languages
+        text: English (C1), Russian (native), French (A2), Mandarin (HSK2)
+
+  - title: References
+    items:
+      - "**Prof. Ivan Oseledets** — MSc thesis advisor (Skoltech)"
+      - "**Prof. Alexander Gorsky** — BSc thesis advisor (MIPT)"
+      - "**Dr. Dmitry Vinichenko** — former team lead (Sber Risks R&D)"
+      - "**Dr. Alvis Logins** — former team lead (Huawei)"
+    after: "*Contact details available upon request.*"

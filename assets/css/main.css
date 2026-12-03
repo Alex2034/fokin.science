@@ -374,7 +374,15 @@ body.tree-live { max-width: none; padding: 0; }
 /* CV */
 .cv-head { margin-bottom: 0.5rem; }
 .cv-contact { display: flex; flex-wrap: wrap; gap: 0 1.25rem; margin: 0 0 0.25rem; font-size: 0.95rem; }
+.cv-tagline { margin: 0 0 0.25rem; color: var(--muted); }
 .pdf-link { margin: 0; font-weight: 700; }
+.cv-rows { display: grid; grid-template-columns: max-content 1fr; gap: 0.2rem 1.25rem; margin: 0; }
+.cv-rows dt { font-weight: 700; }
+.cv-rows dd { margin: 0; }
+@media (max-width: 30rem) {
+  .cv-rows { grid-template-columns: 1fr; gap: 0; }
+  .cv-rows dd + dt { margin-top: 0.4rem; }
+}
 .cv-section h2 {
   margin: 2rem 0 0.75rem;
   padding-bottom: 0.2rem;
