@@ -107,11 +107,3 @@ sections:
         text: Linux, Slurm, Git, Docker, Hydra, MLflow; agentic coding (Claude Code, Codex)
       - label: Languages
         text: English (C1), Russian (native), French (A2), Mandarin (HSK2)
-
-  - title: References
-    items:
-      - "**Prof. Ivan Oseledets** — MSc thesis advisor (Skoltech)"
-      - "**Prof. Alexander Gorsky** — BSc thesis advisor (MIPT)"
-      - "**Dr. Dmitry Vinichenko** — former team lead (Sber Risks R&D)"
-      - "**Dr. Alvis Logins** — former team lead (Huawei)"
-    after: "*Contact details available upon request.*"
