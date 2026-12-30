@@ -5918,7 +5918,7 @@ function Po(e) {
 	throw Error(`THREE.TextureUtils: Unknown texture type ${e}.`);
 }
 typeof __THREE_DEVTOOLS__ < "u" && __THREE_DEVTOOLS__.dispatchEvent(new CustomEvent("register", { detail: { revision: "187" } })), typeof window < "u" && (window.__THREE__ ? U("WARNING: Multiple instances of Three.js being imported.") : window.__THREE__ = "187");
-// node_modules/three/build/three.module.js
+// ../../../../../../../Users/aleksei/sites/tree-d/node_modules/three/build/three.module.js
 function Fo() {
 	let e = null, t = !1, n = null, r = null;
 	function i(t, a) {
@@ -12001,56 +12001,56 @@ function cu(e) {
 		return d;
 	};
 }
-function lu(e, t, n) {
-	let { nodes: r, children: i } = e, a = r.length, o = tu(n, "leaves"), s = new Float64Array(a).fill(Infinity), c = new Float64Array(a), l = new Float64Array(a);
-	for (let e = 1; e < a; e++) {
-		let t = r[r[e].parent].pos, n = r[e].pos;
-		l[e] = Math.hypot(n[0] - t[0], n[1] - t[1], n[2] - t[2]), c[e] = c[r[e].parent] + l[e];
+function lu(e, t, n, r) {
+	let { nodes: i, children: a } = e, o = i.length, s = tu(n, "leaves"), c = new Float64Array(o).fill(Infinity), l = new Float64Array(o), u = new Float64Array(o);
+	for (let e = 1; e < o; e++) {
+		let t = i[i[e].parent].pos, n = i[e].pos;
+		u[e] = Math.hypot(n[0] - t[0], n[1] - t[1], n[2] - t[2]), l[e] = l[i[e].parent] + u[e];
 	}
-	for (let e = a - 1; e > 0; e--) {
-		i[e].length === 0 && (s[e] = 0);
-		let t = r[e].parent;
-		s[t] = Math.min(s[t], s[e] + l[e]);
+	for (let e = o - 1; e > 0; e--) {
+		a[e].length === 0 && (c[e] = 0);
+		let t = i[e].parent;
+		c[t] = Math.min(c[t], c[e] + u[e]);
 	}
-	let u = r[0];
-	for (let e of r) e.order === 0 && (u = e);
-	let d = u.pos[0], f = u.pos[2], p = [], m = [], h = [], g = [], _ = [], v = [], y = [], b = [], x = (e, n, i, a, s) => {
-		if (!o.chance(a)) return;
-		let c = r[e], l = ou([
-			c.pos[0] - d,
+	let d = i[0];
+	for (let e of i) e.order === 0 && (d = e);
+	let f = d.pos[0], p = d.pos[2], m = [], h = [], g = [], _ = [], v = [], y = [], b = [], x = [], S = (e, n, r, a, o, c = 0) => {
+		if (!s.chance(a)) return;
+		let l = i[e], u = ou([
+			l.pos[0] - f,
 			0,
-			c.pos[2] - f
-		]), u = Math.min(1, Math.max(0, t.leafDroop + o.sym(.2))), x = s ? .75 : .2, S = u * (s ? .75 : 1.2), C = [
-			n[0] * (1 - u) + l[0] * .25 + i[0] * x + o.sym(.25),
-			n[1] * (1 - u) - S + i[1] * x + o.sym(.25),
-			n[2] * (1 - u) + l[2] * .25 + i[2] * x + o.sym(.25)
+			l.pos[2] - p
+		]), d = Math.min(1, Math.max(0, t.leafDroop + s.sym(.2))), S = o ? .75 : .2, C = d * (o ? .75 : 1.2), w = [
+			n[0] * (1 - d) + u[0] * .25 + r[0] * S + s.sym(.25),
+			n[1] * (1 - d) - C + r[1] * S + s.sym(.25),
+			n[2] * (1 - d) + u[2] * .25 + r[2] * S + s.sym(.25)
 		];
-		C = ou(C);
-		let w = o.chance(.35) ? [
+		w = ou(w);
+		let T = s.chance(.35) ? [
 			0,
 			1,
 			0
-		] : l, T = [
-			w[0] + o.sym(.4),
-			w[1] + o.sym(.4),
-			w[2] + o.sym(.4)
-		], E = T[0] * C[0] + T[1] * C[1] + T[2] * C[2];
-		T = ou([
-			T[0] - E * C[0],
-			T[1] - E * C[1],
-			T[2] - E * C[2]
-		]), p.push(c.pos[0], c.pos[1], c.pos[2]), m.push(C[0], C[1], C[2]), h.push(T[0], T[1], T[2]), g.push(t.leafSize * (s ? o.range(.62, 1) : 1.04) * (1 + o.sym(t.leafSizeJitter))), _.push(s ? o.range(.1, .35) : o.range(.4, 1)), v.push(c.birth), y.push(o.chance(t.driedShare) ? 7 : o.int(0, 6)), b.push(e);
+		] : u, E = [
+			T[0] + s.sym(.4),
+			T[1] + s.sym(.4),
+			T[2] + s.sym(.4)
+		], D = E[0] * w[0] + E[1] * w[1] + E[2] * w[2];
+		E = ou([
+			E[0] - D * w[0],
+			E[1] - D * w[1],
+			E[2] - D * w[2]
+		]), m.push(l.pos[0] - r[0] * c, l.pos[1] - r[1] * c, l.pos[2] - r[2] * c), h.push(w[0], w[1], w[2]), g.push(E[0], E[1], E[2]), _.push(t.leafSize * (o ? s.range(.62, 1) : 1.04) * (1 + s.sym(t.leafSizeJitter))), v.push(o ? s.range(.1, .35) : s.range(.4, 1)), y.push(l.birth), b.push(s.chance(t.driedShare) ? 7 : s.int(0, 6)), x.push(e);
 	};
-	for (let e = 1; e < a; e++) {
-		let n = r[e];
-		if (n.order < 2 || s[e] > t.leafZone || n.radius > .012) continue;
-		let a = i[e].length === 0, l = Math.floor(c[e] / t.pairSpacing) !== Math.floor(c[n.parent] / t.pairSpacing);
-		if (!a && !l) continue;
-		let u = ou([
-			n.pos[0] - r[n.parent].pos[0],
-			n.pos[1] - r[n.parent].pos[1],
-			n.pos[2] - r[n.parent].pos[2]
-		]), d = ou(su(u, Math.abs(u[1]) < .9 ? [
+	for (let e = 1; e < o; e++) {
+		let n = i[e];
+		if (r ? n.birth <= r.since : n.order < 2 || c[e] > t.leafZone || n.radius > .012) continue;
+		let o = a[e].length === 0, d = !!r || Math.floor(l[e] / t.pairSpacing) !== Math.floor(l[n.parent] / t.pairSpacing);
+		if (!o && !d) continue;
+		let f = ou([
+			n.pos[0] - i[n.parent].pos[0],
+			n.pos[1] - i[n.parent].pos[1],
+			n.pos[2] - i[n.parent].pos[2]
+		]), p = ou(su(f, Math.abs(f[1]) < .9 ? [
 			0,
 			1,
 			0
@@ -12059,46 +12059,56 @@ function lu(e, t, n) {
 			0,
 			0
 		]));
-		Math.floor(c[e] / t.pairSpacing) % 2 && (d = ou(su(u, d)));
-		let f = o.sym(.4), p = su(u, d), m = ou([
-			d[0] + p[0] * f,
-			d[1] + p[1] * f,
-			d[2] + p[2] * f
-		]), h = [
-			-m[0],
-			-m[1],
-			-m[2]
+		Math.floor(l[e] / t.pairSpacing) % 2 && (p = ou(su(f, p)));
+		let m = s.sym(.4), h = su(f, p), g = ou([
+			p[0] + h[0] * m,
+			p[1] + h[1] * m,
+			p[2] + h[2] * m
+		]), _ = [
+			-g[0],
+			-g[1],
+			-g[2]
 		];
-		if (a) {
+		if (r) {
+			let t = g, n = _;
+			for (let i = 0; i < r.pairs; i++) {
+				let a = u[e] * i / r.pairs;
+				S(e, t, f, r.kept, o && i === 0, a), S(e, n, f, r.kept, o && i === 0, a), t = ou(su(f, t)), n = [
+					-t[0],
+					-t[1],
+					-t[2]
+				];
+			}
+		} else if (o) {
 			let n = +(t.leafDensity > 0);
-			x(e, m, u, n, !0), x(e, h, u, Math.min(1, .4 * n + t.leafDensity), !0), x(e, su(u, m), u, .6 * t.leafDensity, !0);
-		} else x(e, m, u, t.leafDensity, !1), x(e, h, u, t.leafDensity, !1);
+			S(e, g, f, n, !0), S(e, _, f, Math.min(1, .4 * n + t.leafDensity), !0), S(e, su(f, g), f, .6 * t.leafDensity, !0);
+		} else S(e, g, f, t.leafDensity, !1), S(e, _, f, t.leafDensity, !1);
 	}
-	let S = g.length, C = Infinity, w = -Infinity, T = /* @__PURE__ */ new Float64Array(24), E = (e, t) => {
-		let n = Math.atan2(t - f, e - d) / (Math.PI * 2);
+	let C = _.length, w = Infinity, T = -Infinity, E = /* @__PURE__ */ new Float64Array(24), D = (e, t) => {
+		let n = Math.atan2(t - p, e - f) / (Math.PI * 2);
 		return Math.floor((n < 0 ? n + 1 : n) * 24) % 24;
 	};
-	for (let e = 0; e < S; e++) {
-		let t = p[e * 3 + 1];
-		C = Math.min(C, t), w = Math.max(w, t);
-		let n = E(p[e * 3], p[e * 3 + 2]);
-		T[n] = Math.max(T[n], Math.hypot(p[e * 3] - d, p[e * 3 + 2] - f));
+	for (let e = 0; e < C; e++) {
+		let t = m[e * 3 + 1];
+		w = Math.min(w, t), T = Math.max(T, t);
+		let n = D(m[e * 3], m[e * 3 + 2]);
+		E[n] = Math.max(E[n], Math.hypot(m[e * 3] - f, m[e * 3 + 2] - p));
 	}
-	let D = cu($l(n, "leafcolour")), O = new Float32Array(S);
-	for (let e = 0; e < S; e++) {
-		let n = p[e * 3], r = p[e * 3 + 1], i = p[e * 3 + 2], a = (r - C) / Math.max(w - C, .001), s = E(n, i), c = Math.hypot(n - d, i - f) / Math.max(T[s], .001), l = D(n / .7, r / .7, i / .7) - .5, u = ($l("twig", b[e] >> 2) % 1e3 / 1e3 - .5) * .12, m = t.verticalGradient, h = m * a + (1 - m) * (.6 * a + .4 * c), g = t.colorNoise * (.6 * l + u + o.sym(.08)), _ = .5 + (h - .5) * 1.1 + g + t.redness;
-		_ = Math.min(1, Math.max(0, _)), O[e] = _;
+	let O = cu($l(n, "leafcolour")), k = new Float32Array(C);
+	for (let e = 0; e < C; e++) {
+		let n = m[e * 3], r = m[e * 3 + 1], i = m[e * 3 + 2], a = (r - w) / Math.max(T - w, .001), o = D(n, i), c = Math.hypot(n - f, i - p) / Math.max(E[o], .001), l = O(n / .7, r / .7, i / .7) - .5, u = ($l("twig", x[e] >> 2) % 1e3 / 1e3 - .5) * .12, d = t.verticalGradient, h = d * a + (1 - d) * (.6 * a + .4 * c), g = t.colorNoise * (.6 * l + u + s.sym(.08)), _ = .5 + (h - .5) * 1.1 + g + t.redness;
+		_ = Math.min(1, Math.max(0, _)), k[e] = _;
 	}
 	return {
-		count: S,
-		pos: new Float32Array(p),
-		fwd: new Float32Array(m),
-		nrm: new Float32Array(h),
-		size: new Float32Array(g),
-		stalk: new Float32Array(_),
-		score: O,
-		variant: new Uint8Array(y),
-		birth: new Float32Array(v)
+		count: C,
+		pos: new Float32Array(m),
+		fwd: new Float32Array(h),
+		nrm: new Float32Array(g),
+		size: new Float32Array(_),
+		stalk: new Float32Array(v),
+		score: k,
+		variant: new Uint8Array(b),
+		birth: new Float32Array(y)
 	};
 }
 // src/render/leafTexture.ts
