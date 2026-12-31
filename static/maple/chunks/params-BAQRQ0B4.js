@@ -12070,13 +12070,15 @@ function lu(e, t, n, r) {
 			-g[2]
 		];
 		if (r) {
-			let t = g, n = _;
-			for (let i = 0; i < r.pairs; i++) {
-				let a = u[e] * i / r.pairs;
-				S(e, t, f, r.kept, o && i === 0, a), S(e, n, f, r.kept, o && i === 0, a), t = ou(su(f, t)), n = [
-					-t[0],
-					-t[1],
-					-t[2]
+			let { survival: t = 1, years: i = 0 } = r, a = i - Math.floor(n.birth * (i + .9));
+			if (t < 1 && !s.chance(t ** a)) continue;
+			let c = g, l = _;
+			for (let t = 0; t < r.pairs; t++) {
+				let n = u[e] * t / r.pairs;
+				S(e, c, f, r.kept, o && t === 0, n), S(e, l, f, r.kept, o && t === 0, n), c = ou(su(f, c)), l = [
+					-c[0],
+					-c[1],
+					-c[2]
 				];
 			}
 		} else if (o) {
