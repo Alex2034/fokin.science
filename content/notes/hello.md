@@ -29,4 +29,4 @@ i feel more productive when i discuss things with people, so i’m eager to coll
     which doesn’t really work in English, 
     so i stick to Alex
 
-[^2]: page TBD
+[^2]: [How this tree grew](/projects/tree/)
